@@ -1,13 +1,13 @@
-# How to Use `deseng-starter` (Step-by-Step Playbook)
+# How to Use `ContextKit` (Step-by-Step Playbook)
 
-> **Bookmark this file.** Open it whenever you start a new project or onboard `deseng-starter` onto an existing repository.
+> **Bookmark this file.** Open it whenever you start a new project or onboard `ContextKit` onto an existing repository.
 > For the high-level overview and repo map, see [README.md](./README.md).
 
 ---
 
 ## Mental Model (Read Once, Remember Always)
 
-You do **not** memorize every rule in `deseng-starter`. You use it as a repeatable 4-stage loop:
+You do **not** memorize every rule in `ContextKit`. You use it as a repeatable 4-stage loop:
 
 1. **Copy** the tier-matched templates and the bundled PRD/context skill into your new project repo.
 2. **Upload the PRD** into `docs/PRD.md` and generate a traceable context pack with `prompts/00`.
@@ -38,14 +38,14 @@ Choose the **smallest** tier that fits your product:
 
 Every tier also receives `docs/PRD.md`, `CONTEXT.md`, `REQUIREMENTS.md`, `USER-FLOWS.md`, `context-pack.json`, `prompts/00-prd-to-context-pack.md`, and the bundled `.agents/skills/prd-context-pack/SKILL.md`.
 
-Run the copy script from `C:\Dev\deseng-starter`:
+Run the copy script from your local `ContextKit` checkout:
 
 ```powershell
 # Example: Tier 3 Full-Stack SaaS
-C:\Dev\deseng-starter\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -Tier 3
+C:\Dev\ContextKit\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -Tier 3
 
 # Example: Tier 4 SaaS + CLAUDE.md + optional DTCG JSON token builder
-C:\Dev\deseng-starter\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -Tier 4 -IncludeClaude -IncludeTokenScript
+C:\Dev\ContextKit\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -Tier 4 -IncludeClaude -IncludeTokenScript
 ```
 
 *(Prefer manual copy? Copy `templates/AGENTS.md`, the matching files from `templates/docs/` into `docs/`, and `design-system/tokens.starter.css` into `src/styles/tokens.css`.)*
@@ -109,13 +109,13 @@ This is your daily loop until v1 ships:
 
 ---
 
-## Scenario B: Adding `deseng-starter` to an Existing Repo
+## Scenario B: Adding `ContextKit` to an Existing Repo
 
-Already have code in a repo? You can still adopt `deseng-starter` safely without breaking anything:
+Already have code in a repo? You can still adopt `ContextKit` safely without breaking anything:
 
 1. Run the copy script **without** `-Force` so existing files are never overwritten:
    ```powershell
-   C:\Dev\deseng-starter\scripts\copy-to-project.ps1 -Target "C:\Dev\existing-app" -Tier 3
+   C:\Dev\ContextKit\scripts\copy-to-project.ps1 -Target "C:\Dev\existing-app" -Tier 3
    ```
 2. Run [`prompts/01-project-discovery.md`](./prompts/01-project-discovery.md) first. It instructs the agent to inspect your existing files, `package.json`, and `git status` and list what exists vs. what is missing.
 3. Run [`prompts/02-docs-generator.md`](./prompts/02-docs-generator.md) to document your **actual** current stack, components, and architecture (do not invent ideal code that doesn't exist yet).
@@ -193,9 +193,9 @@ Run the starter-kit audit before committing changes to this repository:
 
 ---
 
-## Keeping `deseng-starter` Sharp Over Time
+## Keeping `ContextKit` Sharp Over Time
 
 After shipping a milestone in a real project:
 1. Note any mistake an AI agent made **more than once**.
-2. Tighten the single relevant rule in `deseng-starter` (`templates/AGENTS.md`, a prompt, or a checklist).
-3. Commit and tag a new version (`v0.2.0`, `v0.3.0`) in `deseng-starter`—do **not** retroactively overwrite old projects unless they actually need the update.
+2. Tighten the single relevant rule in `ContextKit` (`templates/AGENTS.md`, a prompt, or a checklist).
+3. Commit and tag a new version (`v0.2.0`, `v0.3.0`) in `ContextKit`—do **not** retroactively overwrite old projects unless they actually need the update.

@@ -1,5 +1,5 @@
 {
-  "$description": "Illustrative W3C DTCG-style design token export for deseng-starter. Customize or replace with your Figma Variables export.",
+  "$description": "Illustrative W3C DTCG-style design token export for ContextKit. Customize or replace with your Figma Variables export.",
   "color": {
     "primitive": {
       "neutral": {

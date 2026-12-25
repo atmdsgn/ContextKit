@@ -6,7 +6,7 @@ Run this after `00-prd-to-context-pack.md` and `01-project-discovery.md` once yo
 ## Inputs to Fill In
 - Chosen complexity tier (Tier 1, 2, 3, or 4)
 - Confirmed discovery decisions (scope, Non-Goals, stack, data/auth rules)
-- Paths to starter templates (if copied into the repo or referenced from `deseng-starter`)
+- Paths to starter templates (if copied into the repo or referenced from `ContextKit`)
 - The existing `docs/CONTEXT.md`, `docs/REQUIREMENTS.md`, `docs/USER-FLOWS.md`, and `docs/context-pack.json` generated from the PRD
 
 ---

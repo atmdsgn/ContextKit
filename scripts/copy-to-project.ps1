@@ -3,7 +3,7 @@
     Copies tier-matched AI-Native Design Engineer starter files into a target project repository.
 
 .DESCRIPTION
-    Copies AGENTS.md, PRD/context templates, docs templates, and starter design token files from deseng-starter
+    Copies AGENTS.md, PRD/context templates, docs templates, and starter design token files from ContextKit
     into a target project directory based on Complexity Tier (1-4). Existing files are
     preserved unless -Force is specified.
 

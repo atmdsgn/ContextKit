@@ -1,10 +1,10 @@
-# deseng-starter
+# ContextKit
 
 ## The PRD-first starter kit for AI-built software
 
 > Give an AI coding agent the product context it needs before asking it to write code.
 
-`deseng-starter` turns a product requirements document into a complete, project-specific context pack for AI coding agents. It provides the prompts, documents, agent rules, design-system foundations, skills, and verification checklists needed to take a project from idea to a verified build.
+`ContextKit` turns a product requirements document into a complete, project-specific context pack for AI coding agents. It provides the prompts, documents, agent rules, design-system foundations, skills, and verification checklists needed to take a project from idea to a verified build.
 
 The workflow is simple:
 
@@ -49,7 +49,7 @@ The kit is adaptable, but the templates use a Next.js + TypeScript + Tailwind-st
 
 ### 2. Copy the kit into the project
 
-From a clone of `deseng-starter`, run:
+From a clone of `ContextKit`, run:
 
 ```powershell
 .\scripts\copy-to-project.ps1 `

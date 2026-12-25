@@ -1,6 +1,6 @@
-# Implementation Plan: `deseng-starter` (AI-Native Design Engineer Starter Kit)
+# Implementation Plan: `ContextKit` (PRD-First AI Builder Starter Kit)
 
-> **Purpose:** Build a lean, reusable GitHub repository (`deseng-starter`) that encodes your AI-Native Design Engineering workflow—prompts, document templates, machine-readable design token foundations, and verification checklists—so every new project starts with strong context engineering instead of chat-level prompt hacking.
+> **Purpose:** Build a lean, reusable GitHub repository (`ContextKit`) that turns a PRD into the prompts, document templates, machine-readable design token foundations, skills, and verification checklists an AI coding agent needs before implementation.
 
 ---
 
@@ -35,7 +35,7 @@ The generated pack still separates evidence from assumptions: `Confirmed`, `Prop
 ## 2. Target Repository Structure
 
 ```text
-deseng-starter/
+ContextKit/
 ├── README.md                              # Complete usage guide, tier selector, daily workflow
 ├── IMPLEMENTATION.md                      # This build plan (keep or archive after v0.1.0)
 ├── LICENSE                                # MIT License
@@ -80,7 +80,7 @@ deseng-starter/
 │   └── release-readiness.md               # Pre-deploy & post-deploy verification checklist
 │
 └── scripts/                               # Optional ergonomics (zero external dependencies)
-    └── copy-to-project.ps1                # Copies tier-matched files from deseng-starter into a new repo
+    └── copy-to-project.ps1                # Copies tier-matched files from ContextKit into a new repo
 ```
 
 ---
@@ -282,7 +282,7 @@ Every prompt file follows a uniform structure: **When to use**, **Inputs to fill
 Build incrementally so the starter kit is usable immediately after Phase 1 and never stalls in over-engineering:
 
 ### Phase 0: Repository Initialization
-- [x] Initialize Git in `C:\Dev\deseng-starter` (`git init -b main`).
+- [x] Initialize Git in the local ContextKit checkout (`git init -b main`).
 - [x] Create `.gitignore`, `LICENSE` (MIT), and initial directory layout (`prompts/`, `templates/docs/`, `design-system/`, `checklists/`, `scripts/`).
 - **Exit criterion:** Clean Git repo with folder skeleton and clear conventions.
 
@@ -324,19 +324,19 @@ Build incrementally so the starter kit is usable immediately after Phase 1 and n
 
 ### Phase 5: Commit & Push to GitHub
 - [x] Stage and review `git status` and `git diff` (committed incrementally at every milestone: Phases 0–4).
-- [ ] Create GitHub repository (`deseng-starter`)—recommended as a **GitHub Template Repository** (Settings → *Template repository*) so new projects can also click **"Use this template"** or clone/copy directly.
+- [ ] Create GitHub repository (`ContextKit`)—recommended as a **GitHub Template Repository** (Settings → *Template repository*) so new projects can also click **"Use this template"** or clone/copy directly.
 - [ ] Push `main` and tag `v0.1.0`:
   ```powershell
-  git remote add origin https://github.com/<your-username>/deseng-starter.git
+  git remote add origin https://github.com/<your-username>/ContextKit.git
   git push -u origin main
-  git tag -a v0.1.0 -m "Initial AI-Native Design Engineer starter kit"
+  git tag -a v0.1.0 -m "Initial ContextKit starter kit"
   git push origin v0.1.0
   ```
-- **Exit criterion:** `deseng-starter` is live on GitHub, tagged `v0.1.0`, and ready to reference on every project.
+- **Exit criterion:** `ContextKit` is live on GitHub, tagged `v0.1.0`, and ready to reference on every project.
 
 ---
 
-## 6. How You Will Use & Evolve `deseng-starter`
+## 6. How You Will Use & Evolve `ContextKit`
 
 ### Starting Every New Project
 1. Create your app repo (e.g., Next.js + TS + Tailwind v4).
@@ -348,7 +348,7 @@ Build incrementally so the starter kit is usable immediately after Phase 1 and n
 7. Debug with **`prompts/06-debug-and-explain.md`** and gate releases with **`prompts/07-review-and-release.md`** + `checklists/`.
 
 ### Evidence-Driven Evolution Rule
-Do **not** keep polishing `deseng-starter` in isolation. Test `v0.1.0` immediately on one real product (for example, a signature mini design system + real vertical slice, or your next SaaS like iFlyerAI):
+Do **not** keep polishing `ContextKit` in isolation. Test `v0.1.0` immediately on one real product (for example, a signature mini design system + real vertical slice, or your next SaaS like iFlyerAI):
 - Only add a new rule or checklist item when an agent actually makes a recurring mistake in a real project.
 - Keep a changelog via Git tags (`v0.1.0` → `v0.2.0`) as you refine prompts and templates from real shipping experience.
 - Capture a real **before/after** comparison (prompting without starter context vs. with your repo docs + `ui/` primitives) as concrete Portfolio Piece 1 evidence.

@@ -24,4 +24,4 @@ Run this gate before deploying any milestone or production release.
 - [ ] Live production URL smoke-tested end-to-end on the core workflow (not just localhost).
 - [ ] `docs/PLAN.md` updated to reflect real shipped status; key architectural decisions logged in `docs/DECISIONS.md`.
 - [ ] Honest release report recorded: what passed, what was manually verified, and any known follow-up items.
-- [ ] Lessons learned that would prevent recurring AI mistakes fed back into `deseng-starter`.
+- [ ] Lessons learned that would prevent recurring AI mistakes fed back into `ContextKit`.

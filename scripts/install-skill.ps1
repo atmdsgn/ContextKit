@@ -58,7 +58,7 @@ if ($SkillName -notmatch '^[a-z0-9][a-z0-9-]{0,62}$') {
 
 $DestinationRoot = [System.IO.Path]::GetFullPath($Destination)
 $SkillDestination = Join-Path $DestinationRoot $SkillName
-$TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("deseng-skill-" + [guid]::NewGuid().ToString("N"))
+$TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("contextkit-skill-" + [guid]::NewGuid().ToString("N"))
 $ArchivePath = Join-Path $TempRoot "skill.zip"
 $ExtractRoot = Join-Path $TempRoot "extract"
 $ArchiveUrl = "https://github.com/$Repository/archive/refs/heads/$Branch.zip"
