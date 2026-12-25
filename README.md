@@ -4,7 +4,7 @@
 >
 > **New here or starting a project?** Read the full step-by-step playbook in [**USAGE.md**](./USAGE.md).
 
-`deseng-starter` is a reusable **context-engineering starter kit** containing workflow prompts, concise documentation templates, machine-readable design token foundations, and verification checklists. Copy the tier-matched files into any new web project, customize them through discovery, and build vertical slices reliably from Figma to production.
+`deseng-starter` is a reusable **context-engineering starter kit** containing workflow prompts, a PRD-to-context-pack pipeline, concise documentation templates, machine-readable design token foundations, bundled skills, and verification checklists. Put a product brief in `docs/PRD.md`, run the context-pack prompt, review the generated decisions, and then build vertical slices reliably from Figma to production.
 
 ---
 
@@ -27,6 +27,9 @@ Never copy one product's database rules, credit model, or brand colors blindly i
 | [`design-system/`](./design-system/) | 3-tier CSS token starter (`tokens.starter.css`), W3C DTCG JSON example, optional Node token builder, Figma-to-code workflow, and 10–12 core primitive specs |
 | [`checklists/`](./checklists/) | Concrete gates for Feature Acceptance, WCAG 2.2 AA Accessibility QA, Figma Visual QA, Security & Git Safety, and Release Readiness |
 | [`scripts/copy-to-project.ps1`](./scripts/copy-to-project.ps1) | Zero-dependency Windows PowerShell script to copy tier-matched files into any new project repo |
+| [`scripts/install-skill.ps1`](./scripts/install-skill.ps1) | Downloads a public GitHub skill into `.agents/skills/` after validating that it contains `SKILL.md` |
+| [`scripts/validate-starter-kit.ps1`](./scripts/validate-starter-kit.ps1) | Checks required files, JSON validity, and the `AGENTS.md` size constraint |
+| [`skills/`](./skills/) | Bundled project-local skills, including `prd-context-pack`, which agents can read from `.agents/skills/` |
 | [`IMPLEMENTATION.md`](./IMPLEMENTATION.md) | Milestone-by-milestone blueprint and build log for this starter kit |
 
 ---
@@ -41,6 +44,8 @@ Do not force every document onto every project. Copy only what matches the produ
 | **2** | Interactive tool / design system | Tier 1 + `docs/PRODUCT.md`, `docs/TOKENS.md`, `docs/COMPONENTS.md` |
 | **3** | Full-stack SaaS (accounts + DB) | Tier 2 + `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/TESTING.md`, `.env.example` |
 | **4** | Payments, AI APIs, or multi-tenant SaaS | Tier 3 + `docs/DECISIONS.md` (with integration, webhook, idempotency, and RLS rules) |
+
+All tiers also receive the PRD intake files (`docs/PRD.md`, `CONTEXT.md`, `REQUIREMENTS.md`, `USER-FLOWS.md`, `context-pack.json`), the PRD-to-context prompt, and the bundled local skill. Tier 3 adds `API.md`, `SECURITY.md`, and `OPERATIONS.md` because persistence and external integrations need explicit contracts.
 
 ---
 
@@ -59,6 +64,16 @@ Create your new app repository (e.g., Next.js + TypeScript strict + Tailwind CSS
 
 By default, the script **never overwrites** existing files in your target repo (pass `-Force` only if you intentionally want to replace them).
 
+### Start with the PRD
+
+The copy command now includes `docs/PRD.md`, the context-pack manifest, the `00-prd-to-context-pack` prompt, and the bundled local skill. Paste or upload the complete product brief into `docs/PRD.md`, open the target repo with your coding agent, and run:
+
+```text
+Read AGENTS.md. Use the local prd-context-pack skill and prompts/00-prd-to-context-pack.md to turn docs/PRD.md into the tier-appropriate context pack. Do not write application code yet.
+```
+
+Review `docs/CONTEXT.md`, `docs/PRODUCT.md`, `docs/REQUIREMENTS.md`, `docs/USER-FLOWS.md`, and `docs/context-pack.json` before implementation begins.
+
 ### Option B: Manual Copy or GitHub Template
 1. Copy `templates/AGENTS.md` (and optionally `templates/CLAUDE.md`) to your new project's root.
 2. Copy the tier-matched files from `templates/docs/` into your project's `docs/` folder.
@@ -67,16 +82,17 @@ By default, the script **never overwrites** existing files in your target repo (
 
 ---
 
-## End-to-End Project Lifecycle (The 7 Prompts)
+## End-to-End Project Lifecycle (The 8 Prompts)
 
 Follow this sequence for every product—from an interactive portfolio piece to a full-stack SaaS (e.g., an AI design tool with credits, auth, exports, and webhooks):
 
 | Step | Prompt to Use | Goal |
 | :---: | :--- | :--- |
+| **0** | [`prompts/00-prd-to-context-pack.md`](./prompts/00-prd-to-context-pack.md) | Turn the uploaded PRD into a traceable, tier-appropriate context pack before coding |
 | **1** | [`prompts/01-project-discovery.md`](./prompts/01-project-discovery.md) | Inspect repo, define problem/users/journeys/MVP/**Non-Goals**, pick Tier 1–4, surface unknowns before coding |
 | **2** | [`prompts/02-docs-generator.md`](./prompts/02-docs-generator.md) | Tailor `AGENTS.md` and tier-matched `docs/*.md` to the product; review business, auth, and DB rules yourself |
 | **3** | [`prompts/03-design-system-builder.md`](./prompts/03-design-system-builder.md) | Build 3-tier tokens (`src/styles/tokens.css`), Tailwind `@theme inline` bridge, `DESIGN.md`, `TOKENS.md`, and Figma mapping |
-| **4** | [`prompts/04-component-playground-builder.md`](./prompts/04-component-playground-builder.md) | Wrap 8–12 accessible primitives (Radix UI / Base UI / React Aria) in `src/components/ui/`, sync `COMPONENTS.md`, build `/playground` |
+| **4** | [`prompts/04-component-playground-builder.md`](./prompts/04-component-playground-builder.md) | Wrap 8–12 accessible primitives (`ui-sdk` / Base UI / Radix UI / React Aria) in `src/components/ui/`, sync `COMPONENTS.md`, build `/playground` |
 | **5** | [`prompts/05-feature-builder.md`](./prompts/05-feature-builder.md) | **Daily workhorse:** build one vertical slice per session (`DB → Validator → Service/API → UI → Test`) with all UI states |
 | **6** | [`prompts/06-debug-and-explain.md`](./prompts/06-debug-and-explain.md) | Diagnose root causes cleanly, separate facts from inferences, apply minimal verified fixes |
 | **7** | [`prompts/07-review-and-release.md`](./prompts/07-review-and-release.md) | Run full diff, engineering, a11y, visual, and security audit before shipping |
@@ -86,6 +102,12 @@ Open a **fresh agent session** for each vertical slice:
 > *"Read `AGENTS.md` and `docs/PLAN.md`. Use `prompts/05-feature-builder.md` to implement the next unchecked item in Milestone 4."*
 
 Keep sessions focused on one slice, verify checks honestly, update `docs/PLAN.md` only when acceptance criteria genuinely pass, and commit after every clean slice.
+
+---
+
+## Integrated Global Agent Skills
+
+`templates/AGENTS.md` routes agents automatically to your globally installed **`vercel-labs/ui` (`ui-sdk`)** and **`emilkowalski/skills`** skills—including manual-invocation skills (`pick-ui-library`, `review-animations`, `prototype`, `learn-taste`, `ask-emil`)—with a safe fallback when a skill isn't installed. Every project initialized with `copy-to-project.ps1` (Tiers 1–4) inherits this routing out of the box. See [`USAGE.md`](./USAGE.md#integrated-global-agent-skills-vercel-labsui--emilkowalskiskills) for setup details.
 
 ---
 

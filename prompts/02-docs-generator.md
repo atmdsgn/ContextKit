@@ -1,12 +1,13 @@
 # 02 — Project Documentation Generator Prompt
 
 ## When to Use
-Run this right after `01-project-discovery.md` once you have answered the discovery questions and chosen your complexity tier (Tier 1–4). This generates tailored, conflict-free project documentation from the starter templates.
+Run this after `00-prd-to-context-pack.md` and `01-project-discovery.md` once you have reviewed the PRD, answered the discovery questions, and chosen your complexity tier (Tier 1–4). This generates tailored, conflict-free project documentation from the starter templates.
 
 ## Inputs to Fill In
 - Chosen complexity tier (Tier 1, 2, 3, or 4)
 - Confirmed discovery decisions (scope, Non-Goals, stack, data/auth rules)
 - Paths to starter templates (if copied into the repo or referenced from `deseng-starter`)
+- The existing `docs/CONTEXT.md`, `docs/REQUIREMENTS.md`, `docs/USER-FLOWS.md`, and `docs/context-pack.json` generated from the PRD
 
 ---
 
@@ -27,10 +28,10 @@ Act as my senior AI-native design engineering partner. Generate the project-spec
 ## 2. Tier Selection
 - **Selected Tier:** [Tier 1 | Tier 2 | Tier 3 | Tier 4]
 - **Files to generate/update:**
-  - Tier 1: `AGENTS.md`, `CLAUDE.md` (optional), `docs/DESIGN.md`, `docs/PLAN.md`
-  - Tier 2: Tier 1 + `docs/PRODUCT.md`, `docs/TOKENS.md`, `docs/COMPONENTS.md`
-  - Tier 3: Tier 2 + `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/TESTING.md`, `.env.example`
-  - Tier 4: Tier 3 + `docs/DECISIONS.md` (plus explicit integration, webhook, idempotency, and RLS rules in `ARCHITECTURE.md` and `DATABASE.md`)
+  - Every tier: `AGENTS.md`, `docs/PRD.md`, `docs/CONTEXT.md`, `docs/PRODUCT.md`, `docs/REQUIREMENTS.md`, `docs/USER-FLOWS.md`, `docs/DESIGN.md`, `docs/PLAN.md`, and `docs/context-pack.json`
+  - Tier 2: Tier 1 + `docs/TOKENS.md`, `docs/COMPONENTS.md`
+  - Tier 3: Tier 2 + `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/DATABASE.md`, `docs/SECURITY.md`, `docs/TESTING.md`, `docs/OPERATIONS.md`, `.env.example`
+  - Tier 4: Tier 3 + `docs/DECISIONS.md` (plus explicit integration, webhook, idempotency, and RLS rules in the relevant docs)
 
 ## 3. Self-Review Before Finishing
 After writing the files, review all generated docs and fix:
@@ -38,6 +39,7 @@ After writing the files, review all generated docs and fix:
 - Any duplicated truth across `AGENTS.md` and `docs/*.md`.
 - Any unverified stack versions or non-existent npm/pnpm scripts.
 - Any missing Non-Goals in `PRODUCT.md` or missing exit criteria in `PLAN.md`.
+- Any requirement without a PRD trace, flow without an error/permission state, or protected operation without allow/deny coverage.
 
 ## 4. Report Back
 List:

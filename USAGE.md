@@ -9,10 +9,11 @@
 
 You do **not** memorize every rule in `deseng-starter`. You use it as a repeatable 4-stage loop:
 
-1. **Copy** only the tier-matched templates into your new project repo.
-2. **Tailor** them to that specific product using `prompts/01` and `prompts/02`.
-3. **Build** foundations (`03`, `04`) and then ship **one vertical slice per session** (`05`).
-4. **Verify** with real commands, keyboard/visual QA, and `checklists/` before marking anything done.
+1. **Copy** the tier-matched templates and the bundled PRD/context skill into your new project repo.
+2. **Upload the PRD** into `docs/PRD.md` and generate a traceable context pack with `prompts/00`.
+3. **Tailor** the generated docs to that specific product using discovery and `prompts/02`.
+4. **Build** foundations (`03`, `04`) and then ship **one vertical slice per session** (`05`).
+5. **Verify** with real commands, keyboard/visual QA, and `checklists/` before marking anything done.
 
 ---
 
@@ -35,6 +36,8 @@ Choose the **smallest** tier that fits your product:
 - **Tier 3** — Full-stack SaaS with accounts & DB (+ `ARCHITECTURE.md`, `DATABASE.md`, `TESTING.md`, `.env.example`)
 - **Tier 4** — Payments, AI APIs, or multi-tenant SaaS (+ `DECISIONS.md`)
 
+Every tier also receives `docs/PRD.md`, `CONTEXT.md`, `REQUIREMENTS.md`, `USER-FLOWS.md`, `context-pack.json`, `prompts/00-prd-to-context-pack.md`, and the bundled `.agents/skills/prd-context-pack/SKILL.md`.
+
 Run the copy script from `C:\Dev\deseng-starter`:
 
 ```powershell
@@ -47,14 +50,21 @@ C:\Dev\deseng-starter\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -T
 
 *(Prefer manual copy? Copy `templates/AGENTS.md`, the matching files from `templates/docs/` into `docs/`, and `design-system/tokens.starter.css` into `src/styles/tokens.css`.)*
 
-### Step 3: Run Project Discovery (`prompts/01-project-discovery.md`)
+### Step 3: Upload the PRD and Generate the Context Pack (`prompts/00-prd-to-context-pack.md`)
+1. Paste or upload the complete product requirements document into `docs/PRD.md`.
+2. Open the target repository in your AI coding agent.
+3. Tell the agent to read `AGENTS.md`, use the local `prd-context-pack` skill, and run [`prompts/00-prd-to-context-pack.md`](./prompts/00-prd-to-context-pack.md).
+4. Review the recommended tier, `docs/CONTEXT.md`, `docs/REQUIREMENTS.md`, `docs/USER-FLOWS.md`, `docs/PLAN.md`, and `docs/context-pack.json`.
+5. Answer the agent's high-leverage questions before allowing implementation code.
+
+### Step 4: Run Project Discovery (`prompts/01-project-discovery.md`)
 1. Open `C:\Dev\my-product` in your AI coding agent (Antigravity, Claude Code, Cursor, etc.).
 2. Copy the prompt from [`prompts/01-project-discovery.md`](./prompts/01-project-discovery.md).
 3. Fill in the **My Product Input** section at the bottom (product idea, target users, core workflow, constraints).
 4. Send it. **Do not let the agent write app code yet.**
 5. Answer the 5–8 focused questions the agent asks—especially **Non-Goals**, **auth/ownership**, and **business rules** (credits, payments, roles).
 
-### Step 4: Generate Tailored Project Docs (`prompts/02-docs-generator.md`)
+### Step 5: Generate Tailored Project Docs (`prompts/02-docs-generator.md`)
 1. Copy the prompt from [`prompts/02-docs-generator.md`](./prompts/02-docs-generator.md).
 2. Paste your confirmed discovery decisions and selected tier (Tier 1–4).
 3. Review the generated `AGENTS.md` and `docs/*.md` yourself:
@@ -67,15 +77,17 @@ C:\Dev\deseng-starter\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -T
    git commit -m "docs: initialize project context and plan"
    ```
 
-### Step 5: Build Design Foundations (`prompts/03-design-system-builder.md`)
+### Step 6: Build Design Foundations (`prompts/03-design-system-builder.md`)
 1. Start a **fresh agent session**.
 2. Paste [`prompts/03-design-system-builder.md`](./prompts/03-design-system-builder.md) with your visual direction, fonts, and Figma sync method (start with **Manual mapping** unless you already export DTCG JSON).
 3. Verify `src/styles/tokens.css` compiles cleanly and `docs/TOKENS.md` matches it 1:1.
 4. **Commit:** `feat(design-system): add semantic tokens and DESIGN.md contract`.
 
-### Step 6: Build Core Primitives & `/playground` (`prompts/04-component-playground-builder.md`)
+### Step 7: Build Core Primitives & `/playground` (`prompts/04-component-playground-builder.md`)
 1. Start a **fresh agent session**.
-2. Pick **one** headless primitive library (`Radix UI`, `Base UI`, or `React Aria`) and install only the primitives you need.
+2. Pick **one** headless primitive library (`ui-sdk`, Base UI, Radix UI, or React Aria) and install only the packages you need.
+   - If using **`ui-sdk`**, install `@ui-sdk/core` + `@ui-sdk/<framework>` (e.g., `@ui-sdk/react`) and add `@import "@ui-sdk/core/layer.css";` above `@import "tailwindcss"`. Agents are routed via `AGENTS.md` to read `node_modules/@ui-sdk/<framework>/docs/llms.txt` first.
+   - Unsure which companion library to install (toasts, drawers, command menus, charts, DnD)? Ask the agent to follow `pick-ui-library`.
 3. Run [`prompts/04-component-playground-builder.md`](./prompts/04-component-playground-builder.md) in **two small batches**:
    - **Batch 1:** `Button`, `Input`, `Textarea`, `Badge`, `Card`, `Dialog`
    - **Batch 2:** `Select`, `DropdownMenu`, `Popover`, `Tabs`, `Switch`, `Checkbox`, `Tooltip`, `Toast`, `Skeleton`, `EmptyState` + `/playground`
@@ -84,7 +96,7 @@ C:\Dev\deseng-starter\scripts\copy-to-project.ps1 -Target "C:\Dev\my-product" -T
    - Hands off the mouse: press `Tab`, `Shift+Tab`, `Enter`/`Space`, arrow keys, and `Escape`.
 5. **Commit** after each verified batch.
 
-### Step 7: Ship Features One Vertical Slice at a Time (`prompts/05-feature-builder.md`)
+### Step 8: Ship Features One Vertical Slice at a Time (`prompts/05-feature-builder.md`)
 This is your daily loop until v1 ships:
 1. Open a **fresh session** (avoid mega-sessions with stale context).
 2. Paste [`prompts/05-feature-builder.md`](./prompts/05-feature-builder.md) and point to **one** unchecked slice in `docs/PLAN.md` (e.g., *"Implement Task 4.2: Create Flyer Draft vertical slice"*).
@@ -137,6 +149,34 @@ Once `AGENTS.md` and `docs/` are in your project, you can launch common sessions
 | **Exporting Figma Variables JSON regularly** | Pass `-IncludeTokenScript` when running `copy-to-project.ps1`. Put your export in `tokens/figma-tokens.json`, add `"tokens:build": "node scripts/build-tokens.mjs --in tokens/figma-tokens.json --out src/styles/tokens.css"` to `package.json`, and treat `src/styles/tokens.css` as **read-only generated output**. |
 
 See [`design-system/figma-to-code-workflow.md`](./design-system/figma-to-code-workflow.md) for the full Figma Variables + Auto Layout + Figma MCP breakdown.
+
+---
+
+## Integrated Global Agent Skills (`vercel-labs/ui` + `emilkowalski/skills`)
+
+`templates/AGENTS.md` already ships with a **Global Agent Skills Routing** table, so every project initialized with `copy-to-project.ps1` (Tiers 1–4) automatically tells your coding agent which globally installed skills to read and follow—including manual-invocation skills (`pick-ui-library`, `review-animations`, `prototype`, `learn-taste`, `ask-emil`) that agents might otherwise skip.
+
+- **Building with `ui-sdk`:** Install `@ui-sdk/core` + `@ui-sdk/<framework>` in the target project; the skill itself does not install runtime packages.
+- **Closing the design-taste loop:** At the end of any session where you corrected UI/motion decisions, prompt your agent to run `learn-taste` and approve the rules it proposes for `docs/DESIGN.md`.
+- **If a machine doesn't have these skills installed:** `AGENTS.md` instructs the agent to skip missing skills and fall back to the core repo rules.
+
+---
+
+## Project-Local and Downloadable Agent Skills
+
+Every copied project receives the bundled `prd-context-pack` skill under `.agents/skills/prd-context-pack/SKILL.md`. Read it before generating docs. If a project needs another capability, download a public GitHub skill into the same local directory:
+
+```powershell
+.\scripts\install-skill.ps1 -Repository "owner/skill-repo" -SkillPath "skills/example" -Name "example"
+```
+
+The script validates that the downloaded folder contains `SKILL.md`, refuses to overwrite an existing skill unless `-Force` is passed, and prints the path to review. Treat downloaded skills as untrusted instructions: inspect them, keep them within the user's scope, and let `AGENTS.md` and the user's request win if instructions conflict.
+
+Run the starter-kit audit before committing changes to this repository:
+
+```powershell
+.\scripts\validate-starter-kit.ps1
+```
 
 ---
 
