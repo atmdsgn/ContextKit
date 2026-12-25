@@ -5,7 +5,15 @@
 > 1. Always inspect this file and `src/components/ui/` before creating a new component.
 > 2. Never hallucinate undocumented props (e.g., `color="blue"`).
 > 3. Every contract card below must stay in sync with the real TypeScript code in the same task.
-> 4. Wrap **one** headless primitive library (`[Radix UI | Base UI | React Aria]`) inside `src/components/ui/`. Compose product UI in `src/components/features/` using only `ui/` primitives.
+> 4. Wrap **one** headless primitive library (`[ui-sdk | Base UI | Radix UI | React Aria]`) inside `src/components/ui/`. Compose product UI in `src/components/features/` using only `ui/` primitives. If using `@ui-sdk/*`, follow the `ui-sdk` skill (read `node_modules/@ui-sdk/<framework>/docs/llms.txt` first, import components per entry, and style via `data-slot`/state attributes).
+
+---
+
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/DESIGN.md, docs/TOKENS.md, and the actual files under src/components/ui/. Document only components that exist or are explicitly planned. For each component record the real exports, props, variants, semantic tokens, states, mobile behavior, accessibility wiring, and verification. Map product needs to existing primitives before proposing a new one. Never hallucinate an API or choose a second headless library; mark planned contracts Proposed until implemented.
+```
 
 ---
 

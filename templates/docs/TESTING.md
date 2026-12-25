@@ -5,6 +5,14 @@
 
 ---
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/REQUIREMENTS.md, docs/USER-FLOWS.md, docs/SECURITY.md, and package.json. Tailor the test pyramid to tools that are actually installed. Map every Must requirement and protected flow to unit, integration, E2E, accessibility, visual, or manual checks. Include happy path, validation failure, unauthenticated, forbidden, provider failure, duplicate event, and recovery cases where applicable. Use exact commands and report only checks that really ran.
+```
+
+---
+
 ## 1. Test Pyramid & Responsibilities
 
 | Layer | Tooling (Verify Installed) | What It Proves | When to Run |

@@ -2,6 +2,12 @@
 
 > Record important technical, design-system, product, and security decisions here so future sessions (and future you) understand *why* a choice was made instead of undoing it accidentally.
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/REQUIREMENTS.md, docs/ARCHITECTURE.md, docs/DATABASE.md, and the current repository history. Add an ADR only for a consequential decision that is confirmed or explicitly proposed. Capture context, options considered, decision owner/status, trade-offs, and what would trigger revisiting it. Do not use ADRs to hide unresolved product choices; link Open questions back to CONTEXT.md and PLAN.md.
+```
+
 ## ADR Format
 Copy this block for each significant decision:
 

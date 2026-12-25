@@ -6,6 +6,14 @@
 
 ---
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md and docs/CONTEXT.md. Rewrite this template for the specific product using only confirmed PRD evidence and recorded human decisions. State the target user, painful problem, product promise, 1-3 core journeys, MVP must-haves, explicit v1 non-goals, constraints, success criteria, and open questions. Add empty, validation, server failure, unauthorized, and recovery behavior to each relevant journey. Mark proposed defaults and never invent business rules. Keep this file as the product-scope source of truth; link to REQUIREMENTS.md and USER-FLOWS.md for detailed contracts.
+```
+
+---
+
 ## 1. Problem & Target User
 - **Target user:** [Describe the primary user role, environment, and constraints in 1–2 sentences.]
 - **Core problem:** [Describe the specific painful problem today in 1–2 sentences.]

@@ -5,6 +5,14 @@
 
 ---
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/REQUIREMENTS.md, docs/USER-FLOWS.md, and inspect the actual repository structure and package versions. Tailor the layer ownership, rendering boundaries, response envelope, auth/authz boundary, environment validation, error taxonomy, and integration table to the chosen stack. Document actual code locations and exact commands; mark planned architecture Proposed and unresolved ownership/security decisions Open. Keep routes thin and never treat a client check as authorization.
+```
+
+---
+
 ## 1. Directory Ownership & Layer Boundaries
 
 | Directory | Layer | Owns | Must Never Do |

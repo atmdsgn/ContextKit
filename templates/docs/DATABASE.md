@@ -5,6 +5,14 @@
 
 ---
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/REQUIREMENTS.md, docs/USER-FLOWS.md, and inspect the real schema/migrations. Identify only entities, relationships, ownership rules, audit needs, retention, deletion semantics, indexes, and constraints supported by the product. Ask before deciding tenancy, roles, or irreversible deletion behavior. Keep the authorization matrix synchronized with server checks/RLS and add allow/deny tests for every protected table. Never write interpolated SQL or edit historical migrations.
+```
+
+---
+
 ## 1. Business & Access Decisions First (Answer Before Writing SQL)
 1. **Tenancy / Ownership:** Is data owned by individual users, workspaces/organizations, or both? Can a user belong to multiple organizations?
 2. **Roles & Permissions:** Who can read, create, update, or delete each core entity?

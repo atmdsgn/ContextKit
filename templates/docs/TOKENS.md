@@ -6,6 +6,14 @@
 
 ---
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/DESIGN.md, and src/styles/tokens.css. Document the real semantic tokens and their light/dark roles in this lookup table. Add product-specific tokens only when a repeated purpose cannot be expressed by an existing semantic token. Never invent token names that are not implemented, and never expose raw hex values as a feature-level styling API. Mark generated files and their source of truth.
+```
+
+---
+
 ## Surfaces & Backgrounds
 
 | Semantic Token | Tailwind Utility | Light Role | Dark Role | Use For | Never Use For |

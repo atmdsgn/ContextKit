@@ -5,6 +5,14 @@
 
 ---
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/PRODUCT.md, docs/REQUIREMENTS.md, and any supplied Figma/screenshots. Tailor this contract to the product's users, workflows, content density, responsive targets, and brand evidence. Keep measurable token, typography, spacing, state, keyboard, contrast, and reduced-motion rules. Record design assumptions as Proposed and missing references as Open. Do not invent a visual direction from vague adjectives; make the smallest coherent decision and document why.
+```
+
+---
+
 ## 1. Visual Direction & Principles
 1. **Clarity over decoration:** Visual hierarchy and legibility take precedence over gradients, novelty effects, or oversized chrome.
 2. **Hierarchy over density:** Group related controls with clear spacing and surface contrast rather than packing screens uniformly.
@@ -81,6 +89,7 @@ Every screen and component must explicitly design and implement:
 - **Easing:** `--motion-ease-standard: cubic-bezier(0.2, 0, 0, 1)`.
 - **Purpose:** Animate only to clarify state, hierarchy, or spatial origin—never decorate every element.
 - **Reduced motion (`prefers-reduced-motion: reduce`):** Prefer explicit per-component fallbacks (instant transition or short opacity fade without spatial translation) over a blanket `*` override, which can break meaningful state indicators. Verify reduced-motion mode manually.
+- **Skills:** Use `animate` / `choreograph` / `gestures` when building motion, `emil-design-eng` & `apple-design` for craft standards, and `review-animations` / `interrupt-ui` before shipping.
 
 ---
 
@@ -106,3 +115,4 @@ Every screen and component must explicitly design and implement:
 2. Compare against Figma (spacing, type scale, alignment, surface contrast, states, light/dark).
 3. Record specific, actionable mismatches (e.g., *"Gap between header and card grid is 16px instead of `--space-6` (24px)"*)—never vague critiques.
 4. Fix using tokens and existing `ui/` primitives only, then re-verify at the same viewport.
+5. After any session with design corrections, run `learn-taste` to record approved taste rules (with reasons) back into this file.

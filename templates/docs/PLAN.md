@@ -2,6 +2,14 @@
 
 > **Rule:** Keep milestones stable and update task status honestly. Do not rewrite the whole plan in a feature session. Mark `[x]` only when acceptance criteria and verification checks genuinely pass.
 
+## Fill This Document Prompt
+
+```text
+Read docs/PRD.md, docs/CONTEXT.md, docs/PRODUCT.md, docs/REQUIREMENTS.md, and docs/USER-FLOWS.md. Replace generic queue items with project-specific milestones and small vertical slices. Every slice must reference requirement IDs, include the affected data/API/UI/test layers where applicable, and state measurable acceptance criteria. Put unresolved decisions in Risks & Open Decisions. Do not mark work done without actual verification output; preserve the stable milestone structure.
+```
+
+---
+
 ## Current Status
 - **Active Milestone:** Milestone 0 — Project Definition
 - **Current Slice:** None yet
