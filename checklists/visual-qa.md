@@ -17,7 +17,10 @@ Inspect the running application across:
 - [ ] Zero raw hex colors or off-system default Tailwind palette classes leaked into the UI.
 
 ## 3. Edge-Case Visual Resilience
-- [ ] Long names, multi-line descriptions, and large numbers wrap or truncate gracefully without breaking flex/grid layouts.
+- [ ] Long names, multi-line descriptions, unusual emails, non-Latin text, emoji, empty lists, and large numbers wrap or truncate gracefully without breaking flex/grid layouts (`break-ui`).
+- [ ] No unexpected layout shifts on load, font swap, image arrival, or interaction (`fix-layout-shift`).
+- [ ] Mobile web interactions avoid sticky hover, input auto-zoom, `100vh` jump, and safe-area clipping (`mobile-native`).
+- [ ] Animated transitions stay crisp, interruptible, and reduced-motion safe (`review-animations`, `interrupt-ui`).
 - [ ] Empty states, loading skeletons, inline validation errors, and retryable error banners look intentional and aligned.
 - [ ] Overlays (`Select`, `Popover`, `DropdownMenu`, `Dialog`, `Tooltip`) position cleanly without clipping near viewport edges.
 

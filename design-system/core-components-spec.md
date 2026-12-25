@@ -1,6 +1,6 @@
 # Core 10–12 UI Primitives & `/playground` Reference Spec
 
-> **Rule:** Pick **one** headless primitive library (**Radix UI** as a sensible default, **Base UI** for modern Floating UI ergonomics, or **React Aria Components** for complex keyboard/touch/i18n widgets) and wrap it in `src/components/ui/`. Never build dialogs, selects, menus, or tabs out of raw clickable `<div>`s.
+> **Rule:** Pick **one** headless primitive library (**ui-sdk (`@ui-sdk/*`)** for cross-framework behaviors + agent-ready tests, **Base UI** for modern Floating UI ergonomics, **Radix UI** as a battle-tested default, or **React Aria Components** for complex keyboard/touch/i18n widgets) and wrap it in `src/components/ui/`. Check `pick-ui-library` before adding companion packages (e.g., Sonner, cmdk, drawers), and never build dialogs, selects, menus, or tabs out of raw clickable `<div>`s.
 
 ---
 

@@ -12,7 +12,7 @@ Use this gate before marking any task `[x]` in `docs/PLAN.md`.
 - [ ] Zero raw hex/rgb colors or default Tailwind palette classes (`bg-gray-100`, etc.) introduced.
 - [ ] Verified in **both light and dark themes** (surface hierarchy, borders, text legibility).
 - [ ] All applicable data-view states implemented and verified:
-  - [ ] **Loading** (skeleton or stable loading indicator that prevents layout shift)
+  - [ ] **Loading** (skeleton or stable loading indicator that prevents layout shift — see `fix-layout-shift`)
   - [ ] **Empty** (clear message + actionable CTA)
   - [ ] **Error** (safe message + retry/recovery path)
   - [ ] **Success** (clear feedback)
@@ -22,7 +22,8 @@ Use this gate before marking any task `[x]` in `docs/PLAN.md`.
 - [ ] No clickable `<div>` or `<span>`; native `<button>`/`<a>` or accessible `ui/` primitives used throughout.
 - [ ] Keyboard-only pass completed (`Tab`/`Shift+Tab`, `Enter`/`Space`, `Escape` on overlays with focus return).
 - [ ] Visible `:focus-visible` ring appears on every interactive control in light and dark modes.
-- [ ] Tested at mobile and desktop viewports with no horizontal overflow or clipped menus.
+- [ ] Tested at mobile and desktop viewports with no horizontal overflow, clipped menus, or touch-target/sticky-hover issues (see `mobile-native`).
+- [ ] UI changes checked against worst-case data (`break-ui`) and, where animated, motion quality & mid-animation interruption (`review-animations`, `interrupt-ui`).
 
 ## 4. Backend, Validation & Security *(Tier 3–4)*
 - [ ] All untrusted inputs validated with Zod on the server.

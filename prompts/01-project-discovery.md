@@ -30,6 +30,7 @@ Use the product input below and identify:
 - The 1–3 essential user journeys and their critical edge cases (empty, error, unauthorized).
 - Recommended MVP scope.
 - Recommended **explicit Non-Goals** for v1 so we avoid over-engineering.
+- When choosing UI/motion libraries or researching unfamiliar UX patterns, consult the global `pick-ui-library` and `ui-research` skills (and consider `ui-sdk` if the project wants `@ui-sdk/*` headless behaviors and agent-ready interfaces).
 - Recommended project complexity tier:
   - Tier 1: Landing page / portfolio (`AGENTS.md`, `DESIGN.md`, `PLAN.md`)
   - Tier 2: Interactive tool / design system (+ `PRODUCT.md`, `TOKENS.md`, `COMPONENTS.md`)

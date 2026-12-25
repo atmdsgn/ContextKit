@@ -29,7 +29,7 @@ Execute the project's real scripts and record exact output:
 - Production `build`
 
 ## 3. Audit Across 5 Dimensions
-1. **Design System & Visual Consistency:** Any raw hex/rgb or default Tailwind palette classes? Light AND dark themes checked? Loading, empty, error, success, and disabled states present?
+1. **Design System & Visual Consistency:** Any raw hex/rgb or default Tailwind palette classes? Light AND dark themes checked? Loading, empty, error, success, and disabled states present? Apply `break-ui`, `fix-layout-shift`, `mobile-native`, `review-animations`, `interrupt-ui`, and `animation-performance` where applicable.
 2. **Accessibility (WCAG 2.2 AA):** Any clickable `<div>`/`<span>`? Missing `aria-label` on icon buttons, missing `DialogTitle`, missing `aria-describedby` on field errors, or broken keyboard/focus-ring behavior? Contrast risks in dark mode?
 3. **Security & Data Integrity *(Tier 3–4)*:** Does every protected route/action verify identity (`requireAuth()`) and enforce resource ownership/role server-side? Are all untrusted inputs validated with Zod? Are secrets server-only? Are payment/webhook/AI routes idempotent and rate-limited?
 4. **Production Readiness:** Zero mock data left in production code paths? All new env keys documented in `.env.example` and validated in `src/lib/env.ts`? Migrations generated cleanly without editing old migrations?

@@ -20,6 +20,7 @@ Before making any changes:
 - Read `AGENTS.md` and `docs/PLAN.md`.
 - Read the routed product, design, token, component, architecture, and database docs that apply to this task.
 - Inspect the existing implementation, `package.json` versions, and `git status`.
+- Follow matching global skills from `AGENTS.md`: e.g., `ui-sdk` (if `@ui-sdk/*` is installed—read `node_modules/@ui-sdk/<framework>/docs/llms.txt` first), `ui-research` for open UX questions, and `pick-ui-library` before adding any UI/motion dependency.
 - Reuse existing components (`src/components/ui/`), semantic tokens, Zod schemas, and server services wherever appropriate.
 - Do not overwrite unrelated work or introduce unnecessary dependencies.
 
@@ -46,6 +47,7 @@ Do not implement unrelated features or refactor unrelated parts of the repo.
 ## 4. Implement
 - Follow the installed stack and its actual versions.
 - Follow `docs/DESIGN.md`, `docs/TOKENS.md`, and `docs/COMPONENTS.md` strictly.
+- When building UI motion or touch polish, follow the relevant skill (`emil-design-eng`, `animate`, `choreograph`, `gestures`, `animate-expo`, `ask-sonner`, `mobile-native`).
 - Use semantic design tokens only—never raw hex/rgb or ad-hoc default Tailwind palette classes.
 - Use native semantic elements or established accessible primitives from `src/components/ui/`; never clickable `<div>` or `<span>`.
 - Validate all untrusted inputs with Zod on the server and enforce authentication + ownership/role authorization server-side.
@@ -57,6 +59,7 @@ Do not implement unrelated features or refactor unrelated parts of the repo.
 - Run the relevant project checks (`typecheck`, `lint`, unit/integration tests, and `build` as applicable).
 - Inspect the feature in the running application when possible.
 - Verify visual consistency (light AND dark themes), responsive layouts, keyboard-only navigation, and `:focus-visible` states.
+- For UI changes, run the applicable hardening skills from `AGENTS.md`: `break-ui` (worst-case data), `fix-layout-shift` (CLS), `interrupt-ui` (mid-animation interrupts), and `review-animations` (motion quality).
 - Test both permitted/success and denied/failure paths.
 
 **Honesty rule:** Never claim a check passed unless it was actually run and passed. Explicitly state what could not be verified.
@@ -68,7 +71,7 @@ At completion, report:
 3. Exact commands run and their real outcomes.
 4. Remaining bugs, risks, and unverified behavior.
 5. Documentation and `docs/PLAN.md` updates made.
-6. The most useful next step.
+6. The most useful next step (and if the user made design corrections this session, suggest running `learn-taste` to persist them into `docs/DESIGN.md`).
 
 Update `docs/PLAN.md` only for work genuinely completed against its acceptance criteria.
 Do not commit, push, delete data, or run destructive commands unless explicitly authorized.

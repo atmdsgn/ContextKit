@@ -20,6 +20,8 @@ Act as my senior AI-native design engineer. Build the design system foundations 
 - Read `AGENTS.md`, `docs/PRODUCT.md`, `docs/PLAN.md`, and `package.json`.
 - Check the installed Tailwind CSS version (`v4` vs `v3`) and existing CSS entry file (`globals.css` / `tokens.css`). Never mix Tailwind v3 and v4 syntax.
 - Inspect any existing Figma token export (`tokens/figma-tokens.json`) or styling files.
+- If `@ui-sdk/*` is installed, follow the `ui-sdk` skill: keep `@import "@ui-sdk/core/layer.css";` at the top of the global stylesheet **above** `@import "tailwindcss"`.
+- Consult `ui-research`, `emil-design-eng`, and `apple-design` when defining concrete visual/motion rules.
 
 ## 2. Design & Implement Tokens (3-Tier Architecture)
 Create or update:
@@ -31,7 +33,7 @@ Create or update:
      - Borders & Focus: `--border-subtle`, `--border-default`, `--border-focus`.
      - Actions & Status: `--action-primary`, `--action-primary-hover`, `--action-danger`, success/warning/error fg+bg pairs.
    - Shared `.focus-ring:focus-visible` utility driven by `--border-focus`.
-   - Motion tokens (`120ms` fast, `200ms` standard, `cubic-bezier(0.2, 0, 0, 1)`) with safe `prefers-reduced-motion` guidance.
+   - Motion tokens (`120ms` fast, `200ms` standard, `cubic-bezier(0.2, 0, 0, 1)`) with safe `prefers-reduced-motion` guidance. (Use `ease-out` / custom curves for enters, never `ease-in` on UI; see `animate` / `emil-design-eng`.)
    - Tailwind v4 `@theme inline` bridge (or v3 config mapping if v3 is installed) so semantic utilities (`bg-surface`, `text-muted`, `border-subtle`, `rounded-control`) work and automatically switch themes.
 2. **`docs/DESIGN.md`**
    - Concrete, verifiable rules for principles, typography (`-0.02em` display tracking, `tabular-nums`), 4px spacing, surface elevation, light hairline+shadow vs. dark luminance+border philosophy, mandatory UI states, responsive breakpoints, motion, WCAG 2.2 AA contrast, and Figma mapping status (explicitly state whether sync is manual or scripted).
