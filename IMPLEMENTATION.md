@@ -18,6 +18,20 @@ Before creating any file in this repo, every artifact must follow these rules:
 
 ---
 
+## 1.1 PRD-to-Context-Pack Extension
+
+The kit now has a PRD-first intake path for AI builders:
+
+- `templates/PRD.md` preserves the uploaded product brief as project evidence.
+- `prompts/00-prd-to-context-pack.md` orchestrates tier selection and document generation before code.
+- `templates/context-pack.json` gives agents a machine-readable document manifest and status surface.
+- `CONTEXT.md`, `REQUIREMENTS.md`, `USER-FLOWS.md`, `API.md`, `SECURITY.md`, and `OPERATIONS.md` close the context gaps between product intent and implementation.
+- Every document template contains a `Fill This Document Prompt` so it can be tailored directly from the PRD.
+- `skills/prd-context-pack/SKILL.md` is bundled and `scripts/install-skill.ps1` downloads reviewed external skills into `.agents/skills/`.
+- `scripts/validate-starter-kit.ps1` checks the starter kit before commit.
+
+The generated pack still separates evidence from assumptions: `Confirmed`, `Proposed`, and `Open` decisions are required labels, and consequential business/security decisions remain human-owned.
+
 ## 2. Target Repository Structure
 
 ```text

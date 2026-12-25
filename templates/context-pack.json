@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": 1,
+  "project": {
+    "name": "",
+    "prdPath": "docs/PRD.md",
+    "complexityTier": null,
+    "status": "discovery"
+  },
+  "documents": [
+    { "path": "AGENTS.md", "purpose": "agent operating rules and routing", "required": true, "status": "template" },
+    { "path": "docs/PRD.md", "purpose": "original product brief", "required": true, "status": "input" },
+    { "path": "docs/CONTEXT.md", "purpose": "confirmed facts, assumptions, glossary, and open questions", "required": true, "status": "template" },
+    { "path": "docs/PRODUCT.md", "purpose": "problem, users, journeys, MVP, and non-goals", "required": true, "status": "template" },
+    { "path": "docs/REQUIREMENTS.md", "purpose": "functional and non-functional requirements with traceability", "required": true, "status": "template" },
+    { "path": "docs/USER-FLOWS.md", "purpose": "happy paths, edge states, and permissions", "required": true, "status": "template" },
+    { "path": "docs/PLAN.md", "purpose": "milestones and vertical-slice task queue", "required": true, "status": "template" },
+    { "path": "docs/DESIGN.md", "purpose": "visual, interaction, accessibility, and motion contract", "required": true, "status": "template" },
+    { "path": "docs/TOKENS.md", "purpose": "semantic styling token lookup", "required": true, "status": "template" },
+    { "path": "docs/COMPONENTS.md", "purpose": "real component contracts and reuse rules", "required": true, "status": "template" },
+    { "path": "docs/ARCHITECTURE.md", "purpose": "application layers, boundaries, and integrations", "required": false, "status": "conditional" },
+    { "path": "docs/API.md", "purpose": "API and action contracts", "required": false, "status": "conditional" },
+    { "path": "docs/DATABASE.md", "purpose": "entities, ownership, and migrations", "required": false, "status": "conditional" },
+    { "path": "docs/SECURITY.md", "purpose": "threat model, authz, privacy, and abuse controls", "required": false, "status": "conditional" },
+    { "path": "docs/TESTING.md", "purpose": "test strategy and release gates", "required": false, "status": "conditional" },
+    { "path": "docs/OPERATIONS.md", "purpose": "environment, observability, deployment, and recovery", "required": false, "status": "conditional" },
+    { "path": "docs/DECISIONS.md", "purpose": "accepted architectural decision records", "required": false, "status": "conditional" },
+    { "path": ".env.example", "purpose": "documented environment variable placeholders", "required": false, "status": "conditional" }
+  ],
+  "skills": {
+    "bundled": ["prd-context-pack"],
+    "recommendedExternal": [],
+    "installNotes": "Use scripts/install-skill.ps1 for a GitHub skill repository when a needed skill is not bundled. Review downloaded instructions before use."
+  },
+  "assumptions": [],
+  "openQuestions": [],
+  "lastGeneratedAt": null
+}
