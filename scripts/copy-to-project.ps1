@@ -3,7 +3,7 @@
     Copies tier-matched AI-Native Design Engineer starter files into a target project repository.
 
 .DESCRIPTION
-    Copies AGENTS.md, docs templates, and starter design token files from deseng-starter
+    Copies AGENTS.md, PRD/context templates, docs templates, and starter design token files from deseng-starter
     into a target project directory based on Complexity Tier (1-4). Existing files are
     preserved unless -Force is specified.
 
@@ -18,6 +18,9 @@
 
 .PARAMETER IncludeTokenScript
     Also copy the optional DTCG JSON example and Node token build script.
+
+.PARAMETER IncludeStarterPrompt
+    Also copy the PRD-to-context-pack prompt and bundled local skill. Enabled by default.
 
 .PARAMETER Force
     Overwrite existing files in the target directory.
@@ -40,6 +43,7 @@ param(
 
     [switch]$IncludeClaude,
     [switch]$IncludeTokenScript,
+    [switch]$IncludeStarterPrompt = $true,
     [switch]$Force
 )
 
@@ -58,9 +62,19 @@ $FilesToCopy = [System.Collections.Generic.List[hashtable]]::new()
 
 # Tier 1: Landing page / portfolio
 $FilesToCopy.Add(@{ Src = "templates\AGENTS.md"; Dst = "AGENTS.md" })
+$FilesToCopy.Add(@{ Src = "templates\PRD.md"; Dst = "docs\PRD.md" })
+$FilesToCopy.Add(@{ Src = "templates\context-pack.json"; Dst = "docs\context-pack.json" })
+$FilesToCopy.Add(@{ Src = "templates\docs\CONTEXT.md"; Dst = "docs\CONTEXT.md" })
+$FilesToCopy.Add(@{ Src = "templates\docs\REQUIREMENTS.md"; Dst = "docs\REQUIREMENTS.md" })
+$FilesToCopy.Add(@{ Src = "templates\docs\USER-FLOWS.md"; Dst = "docs\USER-FLOWS.md" })
 $FilesToCopy.Add(@{ Src = "templates\docs\DESIGN.md"; Dst = "docs\DESIGN.md" })
 $FilesToCopy.Add(@{ Src = "templates\docs\PLAN.md"; Dst = "docs\PLAN.md" })
 $FilesToCopy.Add(@{ Src = "design-system\tokens.starter.css"; Dst = "src\styles\tokens.css" })
+
+if ($IncludeStarterPrompt) {
+    $FilesToCopy.Add(@{ Src = "prompts\00-prd-to-context-pack.md"; Dst = "prompts\00-prd-to-context-pack.md" })
+    $FilesToCopy.Add(@{ Src = "skills\prd-context-pack\SKILL.md"; Dst = ".agents\skills\prd-context-pack\SKILL.md" })
+}
 
 if ($IncludeClaude) {
     $FilesToCopy.Add(@{ Src = "templates\CLAUDE.md"; Dst = "CLAUDE.md" })
@@ -76,8 +90,11 @@ if ($Tier -ge 2) {
 # Tier 3: Full-stack SaaS (accounts & persistent DB)
 if ($Tier -ge 3) {
     $FilesToCopy.Add(@{ Src = "templates\docs\ARCHITECTURE.md"; Dst = "docs\ARCHITECTURE.md" })
+    $FilesToCopy.Add(@{ Src = "templates\docs\API.md"; Dst = "docs\API.md" })
     $FilesToCopy.Add(@{ Src = "templates\docs\DATABASE.md"; Dst = "docs\DATABASE.md" })
+    $FilesToCopy.Add(@{ Src = "templates\docs\SECURITY.md"; Dst = "docs\SECURITY.md" })
     $FilesToCopy.Add(@{ Src = "templates\docs\TESTING.md"; Dst = "docs\TESTING.md" })
+    $FilesToCopy.Add(@{ Src = "templates\docs\OPERATIONS.md"; Dst = "docs\OPERATIONS.md" })
     $FilesToCopy.Add(@{ Src = "templates\.env.example"; Dst = ".env.example" })
 }
 
@@ -120,4 +137,4 @@ foreach ($item in $FilesToCopy) {
 
 Write-Host ""
 Write-Host "Done! Tier $Tier starter files ready in $TargetRoot ($CopiedCount copied, $SkippedCount skipped)." -ForegroundColor Cyan
-Write-Host "Next step: Open $TargetRoot with your AI coding agent and run prompts\01-project-discovery.md." -ForegroundColor White
+Write-Host "Next step: paste/upload your PRD into docs\PRD.md, then run prompts\00-prd-to-context-pack.md." -ForegroundColor White
